@@ -1,0 +1,12 @@
+ml_env/
+__pycache__/
+*.py[cod]
+artifacts/
+*.pkl
+*.h5
+*.keras
+data/
+logs/
+.vscode/
+.DS_Store
+Thumbs.db
