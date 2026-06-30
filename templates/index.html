@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIFAR-10 Image Classifier</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; text-align: center; padding-top: 50px; }
+        .container { max-width: 500px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 30px; }
+        .error { color: #d9534f; font-weight: bold; background: #fdf7f7; padding: 10px; border-radius: 5px; border: 1px solid #d9534f; margin-bottom: 20px;}
+        input[type="file"] { margin-bottom: 20px; padding: 10px; border: 1px dashed #ccc; width: 90%; background: #fafafa; cursor: pointer; }
+        button { background-color: #007bff; color: white; border: none; padding: 12px 25px; font-size: 16px; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>CIFAR-10 Classifier</h2>
+        <p>Upload an image (e.g., dog, car, airplane) to see the model's prediction.</p>
+
+        <!-- Dynamically displays errors passed from app.py -->
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <!-- multipart/form-data is MANDATORY for file uploads -->
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".png, .jpg, .jpeg" required>
+            <br>
+            <button type="submit">Predict Image</button>
+        </form>
+    </div>
+
+</body>
+</html>

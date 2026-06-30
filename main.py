@@ -1,6 +1,14 @@
-from src.components.data_ingestion import DataIngestion
+from src.pipeline.train_pipeline import TrainPipeline
+from src.logger import Logger
 
-obj = DataIngestion()
-saved_path = obj.initiate_data_ingestion()
+_logger_obj = Logger('MainExecution')
+logger = _logger_obj.get_logger()
 
-print({saved_path})
+if __name__ == "__main__":
+    try:
+        # Initialize and run the training pipeline
+        pipeline = TrainPipeline()
+        pipeline.run_pipeline()
+        
+    except Exception as e:
+        logger.error(f"Execution failed: {e}")
