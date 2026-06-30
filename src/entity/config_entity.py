@@ -19,7 +19,7 @@ class ModelTrainerConfig:
     model_path: str = 'artifacts/model.keras'
 
     # Training Hyperparameters
-    epochs: int = 10
+    epochs: int = 3
     batch_size: int = 128
     num_classes: int = 10
 
